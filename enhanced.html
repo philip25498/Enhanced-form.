@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2 Assignment</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease;
+        }
+        /* Custom dark mode styles using the dark: prefix from Tailwind */
+        .dark {
+            background-color: #1a202c; /* Dark background */
+            color: #e2e8f0; /* Light text */
+        }
+        .dark .bg-white {
+            background-color: #2d3748; /* Darker card background */
+            color: #e2e8f0;
+        }
+        .dark .bg-gray-50 {
+            background-color: #4a5568; /* Darker table header */
+            color: #cbd5e0;
+        }
+        .dark .text-gray-900 {
+            color: #e2e8f0;
+        }
+        .dark .text-gray-800 {
+            color: #e2e8f0;
+        }
+        .dark .text-gray-700 {
+            color: #cbd5e0;
+        }
+        .dark .text-gray-600 {
+            color: #a0aec0;
+        }
+        .dark .border-gray-300 {
+            border-color: #4a5568;
+        }
+        .dark .divide-gray-200 {
+            border-color: #4a5568;
+        }
+        .dark .shadow-lg {
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3), 0 4px 6px -2px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 bg-gray-100 text-gray-900">
+
+    <!-- Main Header -->
+    <header class="text-center mb-10 flex flex-col md:flex-row items-center justify-between max-w-4xl mx-auto">
+        <div class="flex-grow text-center md:text-left">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2">Week 2 Assignment</h1>
+            <p class="text-lg text-gray-600 dark:text-gray-400">Complete the form and review the university data below.</p>
+        </div>
+        <button id="theme-toggle" class="mt-4 md:mt-0 px-6 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-lg shadow-md hover:bg-gray-300 dark:hover:bg-gray-600 transition duration-300 font-semibold">
+            Toggle Dark Mode
+        </button>
+    </header>
+
+    <!-- Form Section -->
+    <section class="bg-white dark:bg-gray-800 p-6 md:p-10 rounded-xl shadow-lg max-w-4xl mx-auto mb-10">
+        <h2 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-6">Complete the Form</h2>
+        <form action="#" method="post" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <!-- Text Input -->
+            <div>
+                <label for="fullName" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name</label>
+                <input type="text" id="fullName" name="fullName" placeholder="John Doe" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200" required>
+            </div>
+
+            <!-- Email Input -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="john.doe@example.com" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200" required>
+            </div>
+
+            <!-- Password Input -->
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200" required>
+            </div>
+
+            <!-- Number Input -->
+            <div>
+                <label for="age" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Age</label>
+                <input type="number" id="age" name="age" placeholder="e.g., 25" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200" min="18" max="99">
+            </div>
+
+            <!-- Date Input -->
+            <div>
+                <label for="dob" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Date of Birth</label>
+                <input type="date" id="dob" name="dob" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200">
+            </div>
+
+            <!-- Time Input -->
+            <div>
+                <label for="appt-time" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Appointment Time</label>
+                <input type="time" id="appt-time" name="appt-time" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200">
+            </div>
+
+            <!-- Datetime-local Input -->
+            <div>
+                <label for="meeting-datetime" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Meeting Datetime</label>
+                <input type="datetime-local" id="meeting-datetime" name="meeting-datetime" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200">
+            </div>
+            
+            <!-- Week Input -->
+            <div>
+                <label for="week" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Assignment Week</label>
+                <input type="week" id="week" name="week" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200">
+            </div>
+
+            <!-- Month Input -->
+            <div>
+                <label for="month" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Application Month</label>
+                <input type="month" id="month" name="month" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200">
+            </div>
+
+            <!-- File Input -->
+            <div>
+                <label for="profilePicture" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Profile Picture</label>
+                <input type="file" id="profilePicture" name="profilePicture" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            </div>
+
+            <!-- Telephone Input -->
+            <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="e.g., +254-712-345-678" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200">
+            </div>
+
+            <!-- URL Input -->
+            <div>
+                <label for="website" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Website URL</label>
+                <input type="url" id="website" name="website" placeholder="https://example.com" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200">
+            </div>
+
+            <!-- Search Input -->
+            <div>
+                <label for="search" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Search Keywords</label>
+                <input type="search" id="search" name="search" placeholder="Enter keywords..." class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200">
+            </div>
+
+            <!-- Range Input -->
+            <div class="col-span-full">
+                <label for="rating" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Service Rating (1-10)</label>
+                <input type="range" id="rating" name="rating" min="1" max="10" value="5" class="w-full h-2 rounded-lg appearance-none cursor-pointer bg-gray-200 dark:bg-gray-600 accent-blue-500">
+            </div>
+
+            <!-- Color Input -->
+            <div>
+                <label for="favColor" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Favorite Color</label>
+                <input type="color" id="favColor" name="favColor" class="w-full h-10 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700">
+            </div>
+
+            <!-- Checkbox -->
+            <div class="col-span-full">
+                <div class="flex items-center">
+                    <input type="checkbox" id="terms" name="terms" class="h-4 w-4 text-blue-600 border-gray-300 dark:border-gray-600 rounded focus:ring-blue-500 dark:bg-gray-700">
+                    <label for="terms" class="ml-2 block text-sm text-gray-900 dark:text-gray-200">I agree to the terms and conditions.</label>
+                </div>
+            </div>
+
+            <!-- Radio Buttons -->
+            <div class="col-span-full">
+                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Preferred Contact Method</label>
+                <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-6">
+                    <div class="flex items-center">
+                        <input id="contactEmail" name="contactMethod" type="radio" value="email" class="h-4 w-4 text-blue-600 border-gray-300 dark:border-gray-600 focus:ring-blue-500 dark:bg-gray-700" checked>
+                        <label for="contactEmail" class="ml-2 block text-sm text-gray-900 dark:text-gray-200">Email</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="contactPhone" name="contactMethod" type="radio" value="phone" class="h-4 w-4 text-blue-600 border-gray-300 dark:border-gray-600 focus:ring-blue-500 dark:bg-gray-700">
+                        <label for="contactPhone" class="ml-2 block text-sm text-gray-900 dark:text-gray-200">Phone</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Textarea -->
+            <div class="col-span-full">
+                <label for="bio" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bio</label>
+                <textarea id="bio" name="bio" rows="4" placeholder="Tell us a little about yourself..." class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 resize-y bg-white dark:bg-gray-700 dark:text-gray-200"></textarea>
+            </div>
+            
+            <!-- Select Dropdown -->
+            <div class="col-span-full">
+                <label for="country" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Country</label>
+                <select id="country" name="country" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 transition duration-200 bg-white dark:bg-gray-700 dark:text-gray-200">
+                    <option value="">Select a country</option>
+                    <option value="KE">Kenya</option>
+                    <option value="UG">Uganda</option>
+                    <option value="TZ">Tanzania</option>
+                    <option value="RW">Rwanda</option>
+                </select>
+            </div>
+
+            <!-- Hidden Input -->
+            <input type="hidden" id="form-source" name="form-source" value="web-page">
+
+            <!-- Submit Button -->
+            <div class="col-span-full text-center">
+                <button type="submit" class="w-full md:w-auto px-8 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition duration-300">
+                    Submit
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Table Section -->
+    <section class="bg-white dark:bg-gray-800 p-6 md:p-10 rounded-xl shadow-lg max-w-4xl mx-auto">
+        <h2 class="text-3xl font-semibold text-gray-800 dark:text-gray-100 mb-6 text-center">Kenyan Universities</h2>
+        <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                <thead class="bg-gray-50 dark:bg-gray-700">
+                    <tr>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                            University Name
+                        </th>
+                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">
+                            Status
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200">University of Nairobi</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Public</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200">Kenyatta University</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Public</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200">Strathmore University</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Private</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200">Egerton University</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Public</td>
+                    </tr>
+                    <tr>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-200">United States International University Africa (USIU-Africa)</td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">Private</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-sm text-gray-500 dark:text-gray-400">
+        <p>&copy; 2025 All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Dark Mode Toggle -->
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        // Check for saved theme in localStorage on page load
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            body.classList.add('dark');
+        } else {
+            body.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            // Toggle the 'dark' class on the body
+            body.classList.toggle('dark');
+
+            // Save the theme preference to localStorage
+            if (body.classList.contains('dark')) {
+                localStorage.setItem('theme', 'dark');
+            } else {
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>
